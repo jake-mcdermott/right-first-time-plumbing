@@ -10,7 +10,7 @@ export const metadata = {
 
 export default function NotFound() {
   return (
-    <main className="flex-grow flex items-center justify-center px-4 sm:px-6 py-12 sm:py-20 text-center">
+    <div className="flex-grow flex items-center justify-center px-4 sm:px-6 py-12 sm:py-20 text-center">
       <div className="w-full max-w-xl md:max-w-2xl space-y-6 sm:space-y-8">
         <h1 className="text-7xl sm:text-8xl md:text-9xl font-black text-brand tracking-tight">
           404
@@ -50,6 +50,6 @@ export default function NotFound() {
           for immediate help.
         </p>
       </div>
-    </main>
+    </div>
   );
 }

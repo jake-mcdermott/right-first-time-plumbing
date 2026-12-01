@@ -34,10 +34,16 @@ export default function Header() {
   /* Smooth scroll helper             */
   /* -------------------------------- */
 
-  const scrollToSection = (id: string) => {
+  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     const el = document.getElementById(id);
-    if (!el) return;
+    // Not on the homepage (e.g. 404 page): let the /#id link navigate normally.
+    if (!el) {
+      setMobileOpen(false);
+      return;
+    }
 
+    e.preventDefault();
+    history.replaceState(null, "", `#${id}`);
     el.scrollIntoView({
       behavior: "smooth",
       block: "start",
@@ -82,9 +88,12 @@ export default function Header() {
         {/* Logo */}
         <div className="flex items-center">
           <Link href="/" className="block h-20 sm:h-20 lg:h-25 flex items-center">
+            {/* eslint-disable-next-line @next/next/no-img-element -- SVG logo, no optimisation needed */}
             <img
               src="/logo.svg"
-              alt="Right First Time Plumbing Logo"
+              alt="Right First Time Plumbing"
+              width={1170}
+              height={316}
               className="h-full w-auto transition-transform hover:scale-105 object-contain"
             />
           </Link>
@@ -93,16 +102,17 @@ export default function Header() {
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-10">
 
-        <nav className="flex gap-8 font-medium text-gray-700">
+        <nav aria-label="Main" className="flex gap-8 font-medium text-gray-700">
           {NAV_ITEMS.map((item) => (
-              <button
+              <a
                 key={item.id}
-                onClick={() => scrollToSection(item.id)}
+                href={`/#${item.id}`}
+                onClick={(e) => scrollToSection(e, item.id)}
+                aria-current={active === item.id ? "true" : undefined}
                 className={`
                   group relative transition-colors duration-200 cursor-pointer
-                  text-gray-700
                   hover:text-brand-dark
-                  ${active === item.id ? "text-brand" : ""}
+                  ${active === item.id ? "text-brand" : "text-gray-700"}
                 `}
               >
                 {item.label}
@@ -115,7 +125,7 @@ export default function Header() {
                       : "w-0 group-hover:w-full"}
                   `}
                 />
-              </button>
+              </a>
             ))}
           </nav>
 
@@ -132,7 +142,11 @@ export default function Header() {
         {/* Mobile button */}
 
         <button
+          type="button"
           onClick={() => setMobileOpen(!mobileOpen)}
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-menu"
           className="md:hidden p-2 rounded hover:bg-gray-100 transition"
         >
           {mobileOpen ? <X size={28} /> : <Menu size={28} />}
@@ -141,6 +155,8 @@ export default function Header() {
 
         {/* Mobile menu */}
         <div
+            id="mobile-menu"
+            inert={!mobileOpen}
             className={`
             md:hidden
             absolute left-0 right-0
@@ -156,15 +172,16 @@ export default function Header() {
             <nav className="flex flex-col px-6 py-6 gap-6 text-lg font-medium text-gray-700">
 
             {NAV_ITEMS.map((item) => (
-              <button
+              <a
                 key={item.id}
-                onClick={() => scrollToSection(item.id)}
+                href={`/#${item.id}`}
+                onClick={(e) => scrollToSection(e, item.id)}
                 className={`text-left hover:text-brand-dark transition
                   ${active === item.id ? "text-brand" : ""}
                 `}
               >
                 {item.label}
-              </button>
+              </a>
             ))}
 
             <a

@@ -5,6 +5,7 @@ import {
   EMAIL,
   LICENSE,
   SERVICE_AREAS,
+  BUSINESS_NAME,
 } from "@/constants";
 
 export default function Footer() {
@@ -16,31 +17,33 @@ export default function Footer() {
           
           {/* Quick Links */}
           <div>
-            <h4 className="text-lg font-semibold text-white mb-5">Quick Links</h4>
+            <h2 className="text-lg font-semibold text-white mb-5">Quick Links</h2>
             <ul className="space-y-3 text-sm">
-              <li><a href="#services" className="hover:text-brand transition-colors">Services</a></li>
-              <li><a href="#why-us"   className="hover:text-brand transition-colors">Why Choose Us</a></li>
-              <li><a href="#team"     className="hover:text-brand transition-colors">Meet the Team</a></li>
-              <li><a href="#faq"      className="hover:text-brand transition-colors">FAQ</a></li>
-              <li><a href="#contact"  className="hover:text-brand transition-colors">Get a Quote</a></li>
+              <li><a href="/#reviews"  className="hover:text-brand transition-colors">Reviews</a></li>
+              <li><a href="/#team"     className="hover:text-brand transition-colors">Meet the Team</a></li>
+              <li><a href="/#services" className="hover:text-brand transition-colors">Services</a></li>
+              <li><a href="/#why-us"   className="hover:text-brand transition-colors">Why Choose Us</a></li>
+              <li><a href="/#faq"      className="hover:text-brand transition-colors">FAQ</a></li>
+              <li><a href="/#contact"  className="hover:text-brand transition-colors">Get a Quote</a></li>
             </ul>
           </div>
 
           {/* Services */}
           <div>
-            <h4 className="text-lg font-semibold text-white mb-5">Services</h4>
+            <h2 className="text-lg font-semibold text-white mb-5">Services</h2>
             <ul className="space-y-3 text-sm">
-              <li><a href="#services" className="hover:text-brand transition-colors">Leak Detection & Repair</a></li>
-              <li><a href="#services" className="hover:text-brand transition-colors">Water Heater Services</a></li>
-              <li><a href="#services" className="hover:text-brand transition-colors">Emergency Plumbing</a></li>
-              <li><a href="#services" className="hover:text-brand transition-colors">Toilet & Fixture Repair</a></li>
-              <li><a href="#services" className="hover:text-brand transition-colors">Whole-Home Repiping</a></li>
+              <li><a href="/#services" className="hover:text-brand transition-colors">Leak Detection & Repair</a></li>
+              <li><a href="/#services" className="hover:text-brand transition-colors">Shower & Tub Work</a></li>
+              <li><a href="/#services" className="hover:text-brand transition-colors">Toilet Repair & Replacement</a></li>
+              <li><a href="/#services" className="hover:text-brand transition-colors">Whole-Home Repiping</a></li>
+              <li><a href="/#services" className="hover:text-brand transition-colors">Water Heater Services</a></li>
+              <li><a href="/#services" className="hover:text-brand transition-colors">Emergency Plumbing</a></li>
             </ul>
           </div>
 
           {/* Contact */}
           <div>
-            <h4 className="text-lg font-semibold text-white mb-5">Contact</h4>
+            <h2 className="text-lg font-semibold text-white mb-5">Contact</h2>
 
             <div className="space-y-4 text-sm">
 
@@ -74,7 +77,7 @@ export default function Footer() {
 
         <div className="mt-12 pt-8 border-t border-gray-800 text-center text-sm text-gray-500">
         <p>
-            © {new Date().getFullYear()} Right First Time Plumbing. All rights reserved.
+            © {new Date().getFullYear()} {BUSINESS_NAME}. All rights reserved.
             {' • '}
             Made by{' '}
             <a

@@ -1,6 +1,5 @@
 import {
   Phone,
-  Clock,
   ShieldCheck,
   CheckCircle2,
   Droplet,
@@ -10,6 +9,9 @@ import {
   Truck,
   Mail,
   User,
+  Flame,
+  Star,
+  MapPin,
 } from "lucide-react";
 import Image from "next/image";
 import {
@@ -19,7 +21,10 @@ import {
   EMAIL_QUOTE_HREF,
   OWNER_NAME,
   FAQ_ITEMS,
+  GOOGLE_RATING,
+  GOOGLE_REVIEW_COUNT,
 } from "@/constants";
+import Reviews from "@/components/Reviews";
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -40,47 +45,78 @@ export default function Home() {
       />
 
       {/* Hero */}
-      <section
-        className="relative overflow-hidden"
-        style={{
-          backgroundImage: `url('/hero-carrboro.jpg')`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      >
-        <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.35) 50%, rgba(0,0,0,0.65) 100%)" }}></div>
+      <section className="relative overflow-hidden bg-slate-950">
+        {/* Carrboro backdrop: shaded behind the text, clear on the right */}
+        <Image
+          src="/hero-carrboro.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          loading="eager"
+          fetchPriority="high"
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-slate-950/65 lg:bg-transparent lg:bg-gradient-to-r lg:from-slate-950/85 lg:via-slate-950/55 lg:to-slate-950/10" />
 
-        <div className="container mx-auto px-6 py-28 text-center relative z-10">
-          <h1 className="text-5xl md:text-6xl font-extrabold mb-6 leading-tight md:leading-snug text-white text-outline-black drop-shadow-xl">
-            Right First Time Plumbing
-          </h1>
+        <div className="container relative z-10 mx-auto px-6 py-16 sm:py-20 lg:py-28">
+          {/* Copy */}
+          <div className="max-w-3xl text-white">
+            <h1 className="mb-5 text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
+              Plumbing done right &ndash;{" "}
+              <span className="text-brand">the first time.</span>
+            </h1>
 
-          <p className="text-lg md:text-2xl mb-6 max-w-3xl mx-auto text-white text-outline-black drop-shadow-lg font-medium">
-            Serving Carrboro, Chapel Hill & Surrounding Areas
-          </p>
+            <p className="mb-5 flex items-center gap-2 text-lg font-semibold text-white sm:text-xl">
+              <MapPin size={22} className="shrink-0 text-brand" />
+              Serving Carrboro, Chapel Hill &amp; Surrounding Areas
+            </p>
 
-          <div className="inline-flex items-center gap-2 bg-white/15 border border-white/30 text-white text-sm font-semibold px-4 py-2 rounded-full mb-8 backdrop-blur-sm">
-            <Clock size={16} />
-            24/7 Emergency Service Available
-          </div>
+            <p className="mb-8 max-w-xl text-lg leading-relaxed text-slate-300 sm:text-xl">
+              {OWNER_NAME} brings over 30 years of experience to every job. No call
+              centers, no subcontractors. You deal directly with the plumber doing the work.
+            </p>
 
-          <div className="flex flex-col sm:flex-row gap-6 justify-center">
-            <a
-              href={PHONE_TEL}
-              className="bg-brand text-white font-bold py-5 px-10 rounded-lg shadow-lg transition transform hover:-translate-y-1 hover:scale-105 flex items-center justify-center gap-3"
-            >
-              <Phone size={28} />
-              {PHONE_DISPLAY}
-            </a>
-            <a
-              href="#contact"
-              className="bg-white text-black font-bold py-5 px-10 rounded-lg shadow-lg transition transform hover:-translate-y-1 hover:scale-105 flex items-center justify-center gap-3"
-            >
-              Get a Free Quote
-            </a>
+            <div className="mb-10 flex flex-col gap-4 sm:flex-row">
+              <a
+                href={PHONE_TEL}
+                className="inline-flex items-center justify-center gap-3 rounded-lg bg-brand px-8 py-4 text-lg font-bold text-white shadow-lg shadow-brand/30 transition hover:-translate-y-0.5 hover:bg-brand-dark"
+              >
+                <Phone size={22} />
+                Call {PHONE_DISPLAY}
+              </a>
+              <a
+                href="#contact"
+                className="inline-flex items-center justify-center gap-3 rounded-lg border-2 border-white/80 px-8 py-4 text-lg font-bold text-white transition hover:-translate-y-0.5 hover:bg-white hover:text-slate-900"
+              >
+                Get a Free Quote
+              </a>
+            </div>
+
+            {/* Trust strip */}
+            <ul className="flex flex-col gap-4 border-t border-white/15 pt-6 text-sm text-slate-200 sm:flex-row sm:flex-wrap sm:gap-x-8">
+              <li>
+                <a href="#reviews" className="flex items-center gap-2 hover:text-white transition">
+                  <span className="flex" aria-hidden="true">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star key={i} size={16} className="fill-amber-400 text-amber-400" />
+                    ))}
+                  </span>
+                  <span>
+                    <strong className="text-white">{GOOGLE_RATING.toFixed(1)}</strong> from {GOOGLE_REVIEW_COUNT} Google reviews
+                  </span>
+                </a>
+              </li>
+              <li className="flex items-center gap-2">
+                <ShieldCheck size={18} className="text-brand" />
+                NC licensed &amp; insured
+              </li>
+            </ul>
           </div>
         </div>
       </section>
+
+      {/* Reviews */}
+      <Reviews />
 
       {/* Meet the Team */}
       <section id="team" className="py-20 bg-gray-50">
@@ -122,7 +158,7 @@ export default function Home() {
                 <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-lg border border-gray-200">
                   <Image
                     src="/chris-van.jpg"
-                    alt="Christian McDermott, apprentice plumber at Right First Time Plumbing"
+                    alt="Christian McDermott, journeyman plumber at Right First Time Plumbing"
                     fill
                     className="object-cover"
                     sizes="(min-width: 768px) 50vw, 100vw"
@@ -131,9 +167,9 @@ export default function Home() {
               </div>
               <div className="w-full md:w-1/2">
                 <h3 className="text-3xl font-bold text-gray-900 mb-1">Christian McDermott</h3>
-                <p className="text-brand font-semibold text-lg mb-4">Apprentice Plumber</p>
+                <p className="text-brand font-semibold text-lg mb-4">Journeyman Plumber</p>
                 <p className="text-lg text-gray-700 leading-relaxed">
-                  Christian is Owen's son and is learning the trade from the ground up. Working alongside his father, he's gaining hands-on experience across all aspects of residential and commercial plumbing.
+                  Christian is Owen&apos;s son and is learning the trade from the ground up. Working alongside his father, he&apos;s gaining hands-on experience across all aspects of residential and commercial plumbing.
                 </p>
               </div>
             </div>
@@ -149,7 +185,7 @@ export default function Home() {
             Plumbing Services
           </h2>
           <p className="text-center text-xl text-gray-600 mb-12 max-w-3xl mx-auto">
-            We get it right the first time. Saving you time and money.
+            We get it right the first time, saving you time and money.
           </p>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -158,8 +194,8 @@ export default function Home() {
               { icon: ShowerHead, title: "Shower & Tub Work",          desc: "Installations, conversions, upgrades" },
               { icon: Toilet,     title: "Toilet Repair & Replacement",desc: "Clogs, running toilets, efficient models" },
               { icon: Wrench,     title: "Whole-Home Repiping",        desc: "PEX, copper, reliable solutions" },
-              { icon: Droplet,    title: "Water Heater Services",      desc: "Tank & tankless install & repair" },
-              { icon: Truck,      title: "24/7 Emergency Plumbing",    desc: "No hot water, overflows, major leaks" },
+              { icon: Flame,      title: "Water Heater Services",      desc: "Tank & tankless install & repair" },
+              { icon: Truck,      title: "Emergency Plumbing",         desc: "No hot water, overflows, major leaks" },
             ].map((item, i) => (
               <div
                 key={i}
@@ -175,42 +211,80 @@ export default function Home() {
       </section>
 
       {/* Why Us */}
-      <section id="why-us" className="py-20 bg-white">
-        <div className="container mx-auto px-6">
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-12 text-gray-900">
-            Why Choose Us
-          </h2>
+      <section id="why-us" className="py-20 bg-gray-50">
+        <div className="container mx-auto px-6 max-w-6xl">
+          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
 
-          <div className="grid md:grid-cols-3 gap-10 max-w-5xl mx-auto">
-            {[
-              {
-                icon: ShieldCheck,
-                title: "Fully Licensed & Insured",
-                desc: "NC licensed, bonded, and fully insured. You're covered on every job, no exceptions.",
-              },
-              {
-                icon: CheckCircle2,
-                title: "Right First Time Guarantee",
-                desc: "No shortcuts, no return visits. Owen takes the time to do the job properly, once.",
-              },
-              {
-                icon: User,
-                title: "Keep It Local",
-                desc: "Independent and locally owned, we are not a franchise.",
-              },
-            ].map((item, i) => (
-              <div key={i} className="text-center">
-                <item.icon size={56} className="text-brand mx-auto mb-6" />
-                <h3 className="text-2xl font-bold mb-4 text-gray-900">{item.title}</h3>
-                <p className="text-gray-700">{item.desc}</p>
+            {/* Van photo + review */}
+            <div className="relative mx-auto w-full max-w-md lg:max-w-none">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-gray-200 shadow-xl">
+                <Image
+                  src="/van.jpg"
+                  alt="Right First Time Plumbing service van"
+                  fill
+                  sizes="(min-width: 1024px) 36rem, (min-width: 448px) 28rem, 100vw"
+                  className="object-cover object-[60%_center]"
+                />
               </div>
-            ))}
+
+              <figure className="relative -mt-16 mx-4 rounded-2xl bg-white p-6 shadow-xl sm:mx-8 lg:absolute lg:-bottom-8 lg:-right-8 lg:mx-0 lg:mt-0 lg:max-w-xs">
+                <div className="mb-2 flex" aria-hidden="true">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star key={i} size={18} className="fill-amber-400 text-amber-400" />
+                  ))}
+                </div>
+                <blockquote className="font-medium leading-snug text-gray-900">
+                  &ldquo;Owen was super quick to respond and even quicker to diagnose the root cause of the
+                  water dripping from the ceiling and resolve it. Highly recommended when in a jam like we
+                  were.&rdquo;
+                </blockquote>
+                <figcaption className="mt-3 text-sm text-gray-500">Luz Bella, Google review</figcaption>
+              </figure>
+            </div>
+
+            {/* Reasons */}
+            <div>
+              <h2 className="text-4xl md:text-5xl font-bold mb-10 text-gray-900 text-center lg:text-left">
+                Why Choose Us
+              </h2>
+
+              <ul className="space-y-8">
+                {[
+                  {
+                    icon: ShieldCheck,
+                    title: "Fully Licensed & Insured",
+                    desc: "NC licensed, bonded, and fully insured. You're covered on every job, no exceptions.",
+                  },
+                  {
+                    icon: CheckCircle2,
+                    title: "Right First Time Guarantee",
+                    desc: "No shortcuts, no return visits. Owen takes the time to do the job properly, once.",
+                  },
+                  {
+                    icon: User,
+                    title: "Keep It Local",
+                    desc: "Independent and locally owned, we are not a franchise.",
+                  },
+                ].map((item) => (
+                  <li key={item.title} className="flex gap-5">
+                    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-brand/10">
+                      <item.icon size={30} className="text-brand" />
+                    </span>
+                    <div>
+                      <h3 className="text-xl font-bold mb-1 text-gray-900">{item.title}</h3>
+                      <p className="text-gray-700 leading-relaxed">{item.desc}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
           </div>
         </div>
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="py-20 bg-gray-50">
+      <section id="faq" className="py-20 bg-white">
         <div className="container mx-auto px-6 max-w-3xl">
           <h2 className="text-4xl md:text-5xl font-bold text-center mb-4 text-gray-900">
             Frequently Asked Questions
@@ -219,22 +293,22 @@ export default function Home() {
             Common questions about our plumbing services in Carrboro &amp; Chapel Hill.
           </p>
 
-          <dl className="space-y-4">
+          <div className="space-y-4">
             {FAQ_ITEMS.map(({ question, answer }) => (
               <details
                 key={question}
-                className="group border border-gray-200 rounded-xl overflow-hidden"
+                className="group border border-gray-200 rounded-xl overflow-hidden bg-gray-50"
               >
-                <summary className="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer list-none font-semibold text-gray-900 hover:bg-white transition-colors">
-                  <dt>{question}</dt>
+                <summary className="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden font-semibold text-gray-900 hover:bg-white transition-colors">
+                  <h3>{question}</h3>
                   <span className="shrink-0 text-brand text-xl transition-transform group-open:rotate-45">+</span>
                 </summary>
-                <dd className="px-6 pb-5 pt-1 text-gray-700 leading-relaxed border-t border-gray-100 bg-white">
+                <p className="px-6 pb-5 pt-4 text-gray-700 leading-relaxed border-t border-gray-100 bg-white">
                   {answer}
-                </dd>
+                </p>
               </details>
             ))}
-          </dl>
+          </div>
         </div>
       </section>
 
@@ -247,39 +321,34 @@ export default function Home() {
           </h2>
 
           <p className="text-xl md:text-2xl mb-12 text-blue-100 font-medium">
-            24/7 Emergency Service • Same-Day in Most Cases
+            Emergency Service Available • Same-Day in Most Cases
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-6 md:gap-8 justify-center items-center mb-12 md:mb-16 max-w-3xl mx-auto">
+          <div className="flex flex-col lg:flex-row gap-6 md:gap-8 justify-center items-center mb-12 md:mb-16 max-w-4xl mx-auto">
 
             <a
               href={PHONE_TEL}
-              className="
-                flex-1 inline-flex items-center justify-center whitespace-nowrap
-                bg-white text-blue-950 hover:bg-gray-100
-                font-black text-2xl md:text-3xl
-                py-8 px-10 rounded-2xl
-                shadow-2xl transition-all transform hover:-translate-y-2 hover:scale-105 duration-300 gap-5
-                min-w-[280px]
-                md:min-w-[450px]
-              "
+              className="w-full max-w-xl lg:max-w-none lg:flex-1 inline-flex items-center justify-center whitespace-nowrap bg-white text-blue-950 hover:bg-gray-100 font-black text-xl sm:text-2xl py-6 lg:py-8 px-6 lg:px-10 rounded-2xl shadow-2xl transition-all transform hover:-translate-y-2 hover:scale-105 duration-300 gap-4"
             >
-              <Phone size={40} className="flex-shrink-0" />
+              <Phone size={32} className="flex-shrink-0" />
               {PHONE_DISPLAY}
             </a>
 
             <a
               href={EMAIL_QUOTE_HREF}
-              className="flex-1 inline-flex items-center justify-center whitespace-nowrap bg-transparent border-2 border-white text-white hover:bg-white hover:text-blue-950 font-black text-2xl md:text-3xl py-8 px-10 rounded-2xl shadow-2xl transition-all transform hover:-translate-y-2 hover:scale-105 duration-300 gap-5 min-w-[280px] md:min-w-[450px]"
+              className="w-full max-w-xl lg:max-w-none lg:flex-1 inline-flex items-center justify-center whitespace-nowrap bg-transparent border-2 border-white text-white hover:bg-white hover:text-blue-950 font-black text-xl sm:text-2xl py-6 lg:py-8 px-6 lg:px-10 rounded-2xl shadow-2xl transition-all transform hover:-translate-y-2 hover:scale-105 duration-300 gap-4"
             >
-              <Mail size={40} className="flex-shrink-0" />
+              <Mail size={32} className="flex-shrink-0" />
               Email for a Quote
             </a>
 
           </div>
 
           <p className="text-blue-200 text-lg md:text-xl font-medium mb-4">
-            Or reach us directly at {EMAIL}
+            Or reach us directly at{" "}
+            <a href={`mailto:${EMAIL}`} className="underline hover:text-white transition-colors">
+              {EMAIL}
+            </a>
           </p>
 
           <p className="text-blue-200/80 text-base md:text-lg mt-2">

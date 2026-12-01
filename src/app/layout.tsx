@@ -40,6 +40,15 @@ export const metadata: Metadata = {
     locale: "en_US",
     type: "website",
   },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon_io/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon_io/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+    ],
+    apple: "/favicon_io/apple-touch-icon.png",
+  },
+  manifest: "/favicon_io/site.webmanifest",
   twitter: {
     card: "summary_large_image",
     title: SITE_TITLE,
@@ -69,15 +78,6 @@ const localBusinessJsonLd = {
     name,
     containedInPlace: { "@type": "State", name: "North Carolina" },
   })),
-  openingHoursSpecification: [
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-      opens: "00:00",
-      closes: "23:59",
-      description: "24/7 emergency service",
-    },
-  ],
   sameAs: [
     "https://www.google.com/search?kgmid=/g/11y_zmcqbk",
     // Add Facebook / Yelp URLs here when available
@@ -103,10 +103,6 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <head>
-        {/* Preload the LCP hero image so it isn't render-blocked */}
-        <link rel="preload" as="image" href="/hero-carrboro.jpg" fetchPriority="high" />
-      </head>
       <body className={`${inter.className} antialiased min-h-screen flex flex-col`}>
         <script
           type="application/ld+json"
