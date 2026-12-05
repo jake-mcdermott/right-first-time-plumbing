@@ -1,0 +1,27 @@
+# Serves the static export inside the container. Fly handles HTTPS and
+# certificates in front, so Caddy only speaks plain HTTP on 8080.
+{
+	admin off
+	auto_https off
+}
+
+:8080 {
+	# One address for the site: the bare domain goes to www.
+	@apex host rightfirsttimeplumbing.com
+	redir @apex https://www.rightfirsttimeplumbing.com{uri} permanent
+
+	encode zstd gzip
+	root * /srv
+
+	# Next's hashed assets can be cached for good; pages can't.
+	@assets path /_next/static/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+
+	try_files {path} {path}.html {path}/index.html
+	file_server
+
+	handle_errors 404 {
+		rewrite * /404.html
+		file_server
+	}
+}

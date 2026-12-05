@@ -12,9 +12,11 @@ npm run preview  # serves out/ locally, as it will be served live
 
 ## Deploying
 
-A push to `main` builds the site and copies `out/` to the Hetzner server
-(repo `infra`), where Caddy serves it (`.github/workflows/deploy.yml`).
-New files are live as soon as the copy finishes.
+The site runs on Fly.io as the app `right-first-time-plumbing` (London): the
+`Dockerfile` builds `out/` and serves it with Caddy (`Caddyfile`), which also
+sends the bare domain to www. A push to `main` builds and deploys it
+(`.github/workflows/deploy.yml`, secret `FLY_API_TOKEN`). The machine stops when
+idle and starts on the next visit.
 
 ## Images
 

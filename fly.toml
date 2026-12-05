@@ -1,0 +1,28 @@
+# rightfirsttimeplumbing.com on Fly.io. Deployed by .github/workflows/deploy.yml
+# on every push. If the name is taken, pick another here and in `fly apps create`.
+
+app = 'right-first-time-plumbing'
+primary_region = 'lhr'
+
+[build]
+  # Uses the Dockerfile (static export served by Caddy).
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # Stops when idle and starts on the next request. Caddy starts in well under
+  # a second, so visitors barely notice, and the bill stays near zero.
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    interval = '30s'
+    timeout = '5s'
+    grace_period = '5s'
+    method = 'GET'
+    path = '/'
+
+[[vm]]
+  size = 'shared-cpu-1x'
+  memory = '256mb'
