@@ -20,12 +20,12 @@ export const SERVICE_AREAS = ["Carrboro", "Chapel Hill", "Hillsborough"] as cons
 // ─── Google reviews ──────────────────────────────────────────────────────────
 // Update GOOGLE_REVIEW_COUNT as new reviews come in.
 export const GOOGLE_RATING        = 5.0;
-export const GOOGLE_REVIEW_COUNT  = 37;
+export const GOOGLE_REVIEW_COUNT  = 39;
 // Opens the Google Business Profile (where people can read all reviews).
 export const GOOGLE_REVIEWS_URL   = "https://www.google.com/search?kgmid=/g/11y_zmcqbk";
 // Direct "write a review" link. Get it from Google Business Profile →
 // "Ask for reviews" (looks like https://g.page/r/XXXX/review). Leave empty to hide the button.
-export const GOOGLE_WRITE_REVIEW_URL = "";
+export const GOOGLE_WRITE_REVIEW_URL = "https://g.page/r/CTio0RlRB6eREAE/review";
 
 export type Review = {
   name: string;   // Reviewer's name as shown on Google (e.g. "Sarah M.")

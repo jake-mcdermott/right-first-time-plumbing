@@ -92,6 +92,7 @@ export default function Header() {
             <img
               src="/logo.svg"
               alt="Right First Time Plumbing"
+              title="Right First Time Plumbing, Carrboro &amp; Chapel Hill plumber"
               width={1170}
               height={316}
               className="h-full w-auto transition-transform hover:scale-105 object-contain"
@@ -169,7 +170,9 @@ export default function Header() {
             `}
         >          
             
-            <nav className="flex flex-col px-6 py-6 gap-6 text-lg font-medium text-gray-700">
+            {/* Links render only while open, so the page HTML doesn't repeat the desktop nav's anchor texts */}
+            {mobileOpen && (
+            <nav aria-label="Mobile" className="flex flex-col px-6 py-6 gap-6 text-lg font-medium text-gray-700">
 
             {NAV_ITEMS.map((item) => (
               <a
@@ -192,6 +195,7 @@ export default function Header() {
             </a>
 
           </nav>
+            )}
         </div>
     </header>
   );

@@ -23,6 +23,7 @@ import {
   FAQ_ITEMS,
   GOOGLE_RATING,
   GOOGLE_REVIEW_COUNT,
+  GOOGLE_WRITE_REVIEW_URL,
 } from "@/constants";
 import Reviews from "@/components/Reviews";
 
@@ -48,8 +49,9 @@ export default function Home() {
       <section className="relative overflow-hidden bg-slate-950">
         {/* Carrboro backdrop: shaded behind the text, clear on the right */}
         <Image
-          src="/hero-carrboro.jpg"
-          alt=""
+          src="/hero-carrboro.webp"
+          alt="Downtown Carrboro, North Carolina, served by Right First Time Plumbing"
+          title="Plumber in Carrboro, NC"
           fill
           sizes="100vw"
           loading="eager"
@@ -62,7 +64,8 @@ export default function Home() {
           {/* Copy */}
           <div className="max-w-3xl text-white">
             <h1 className="mb-5 text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
-              Plumbing done right &ndash;{" "}
+              Plumbing done right{" "}
+              <br />
               <span className="text-brand">the first time.</span>
             </h1>
 
@@ -84,12 +87,17 @@ export default function Home() {
                 <Phone size={22} />
                 Call {PHONE_DISPLAY}
               </a>
-              <a
-                href="#contact"
-                className="inline-flex items-center justify-center gap-3 rounded-lg border-2 border-white/80 px-8 py-4 text-lg font-bold text-white transition hover:-translate-y-0.5 hover:bg-white hover:text-slate-900"
-              >
-                Get a Free Quote
-              </a>
+              {GOOGLE_WRITE_REVIEW_URL && (
+                <a
+                  href={GOOGLE_WRITE_REVIEW_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-3 rounded-lg border-2 border-white/80 px-8 py-4 text-lg font-bold text-white transition hover:-translate-y-0.5 hover:bg-white hover:text-slate-900"
+                >
+                  <Star size={22} className="fill-amber-400 text-amber-400" />
+                  Leave a Google Review
+                </a>
+              )}
             </div>
 
             {/* Trust strip */}
@@ -132,8 +140,9 @@ export default function Home() {
               <div className="w-full md:w-1/2">
                 <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-lg border border-gray-200">
                   <Image
-                    src="/owen-van.jpg"
+                    src="/owen-van.webp"
                     alt="Owen McDermott standing next to his Right First Time Plumbing van"
+                    title="Owen McDermott, owner and master plumber"
                     fill
                     className="object-cover"
                     sizes="(min-width: 768px) 50vw, 100vw"
@@ -157,8 +166,9 @@ export default function Home() {
               <div className="w-full md:w-1/2">
                 <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-lg border border-gray-200">
                   <Image
-                    src="/chris-van.jpg"
+                    src="/chris-van.webp"
                     alt="Christian McDermott, journeyman plumber at Right First Time Plumbing"
+                    title="Christian McDermott, journeyman plumber"
                     fill
                     className="object-cover"
                     sizes="(min-width: 768px) 50vw, 100vw"
@@ -190,12 +200,12 @@ export default function Home() {
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
-              { icon: Droplet,    title: "Leak Detection & Repair",    desc: "Hidden leaks, slab leaks, burst pipes" },
-              { icon: ShowerHead, title: "Shower & Tub Work",          desc: "Installations, conversions, upgrades" },
-              { icon: Toilet,     title: "Toilet Repair & Replacement",desc: "Clogs, running toilets, efficient models" },
-              { icon: Wrench,     title: "Whole-Home Repiping",        desc: "PEX, copper, reliable solutions" },
-              { icon: Flame,      title: "Water Heater Services",      desc: "Tank & tankless install & repair" },
-              { icon: Truck,      title: "Emergency Plumbing",         desc: "No hot water, overflows, major leaks" },
+              { icon: Droplet,    title: "Leak Detection & Repair",    desc: "Hidden leaks, slab leaks and burst pipes tracked down and repaired before they cause more damage to your home." },
+              { icon: ShowerHead, title: "Shower & Tub Work",          desc: "New shower and tub installations, tub-to-shower conversions and bathroom plumbing upgrades." },
+              { icon: Toilet,     title: "Toilet Repair & Replacement",desc: "Stubborn clogs and running toilets fixed, or old toilets swapped for efficient, water-saving models." },
+              { icon: Wrench,     title: "Whole-Home Repiping",        desc: "Ageing or failing pipes replaced with PEX or copper for a reliable, long-lasting water supply." },
+              { icon: Flame,      title: "Water Heater Services",      desc: "Tank and tankless water heaters installed, replaced and repaired, from all major brands." },
+              { icon: Truck,      title: "Emergency Plumbing",         desc: "No hot water, overflows or a major leak? Call us and we aim to get to you the same day." },
             ].map((item, i) => (
               <div
                 key={i}
@@ -219,8 +229,9 @@ export default function Home() {
             <div className="relative mx-auto w-full max-w-md lg:max-w-none">
               <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-gray-200 shadow-xl">
                 <Image
-                  src="/van.jpg"
+                  src="/van.webp"
                   alt="Right First Time Plumbing service van"
+                  title="Right First Time Plumbing van, Carrboro &amp; Chapel Hill"
                   fill
                   sizes="(min-width: 1024px) 36rem, (min-width: 448px) 28rem, 100vw"
                   className="object-cover object-[60%_center]"
@@ -270,10 +281,10 @@ export default function Home() {
                     <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-brand/10">
                       <item.icon size={30} className="text-brand" />
                     </span>
-                    <div>
-                      <h3 className="text-xl font-bold mb-1 text-gray-900">{item.title}</h3>
-                      <p className="text-gray-700 leading-relaxed">{item.desc}</p>
-                    </div>
+                    <p className="text-gray-700 leading-relaxed">
+                      <strong className="block text-xl font-bold mb-1 text-gray-900">{item.title}</strong>
+                      {item.desc}
+                    </p>
                   </li>
                 ))}
               </ul>
